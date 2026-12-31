@@ -271,7 +271,7 @@ index 0000000000..7b84e76084
 +  &END SUBSYS
 +&END FORCE_EVAL
 diff --git a/tests/QS/regtest-scalable-gw/TEST_FILES.toml b/tests/QS/regtest-scalable-gw/TEST_FILES.toml
-index fe29b0f9a6..31cc6644fa 100644
+index fe29b0f9a6..86a0768056 100644
 --- a/tests/QS/regtest-scalable-gw/TEST_FILES.toml
 +++ b/tests/QS/regtest-scalable-gw/TEST_FILES.toml
 @@ -40,4 +40,10 @@
@@ -282,24 +282,6 @@ index fe29b0f9a6..31cc6644fa 100644
 +# LDOS at k-points other than Gamma with atoms at exactly half a lattice vector: four equal cells of an H2 chain, the
 +# LDOS is the same in each cell; this file belongs to the second one
 +"15_SCF_LDOS_half_cell_1D_H2.inp" = [
-+  {matcher = "LDOS_SCF_half_cell", file = "LDOS_SCF_at_x_3.75_A_and_y_5.00_A", tol = 2e-02, ref = 0.088}
++  {matcher = "LDOS_SCF_H2_chain", file = "LDOS_SCF_at_x_3.75_A_and_y_5.00_A", tol = 2e-02, ref = 0.088}
 +]
  #EOF
-diff --git a/tests/matchers.toml b/tests/matchers.toml
-index f90b051edb..8a611bdc5b 100644
---- a/tests/matchers.toml
-+++ b/tests/matchers.toml
-@@ -1237,6 +1237,13 @@ pattern = '^ +-12\.2\d\d '
- regex   = true
- column  = 2
- 
-+# LDOS without GW of an H2 chain at -12.37 eV, absolute energy (file LDOS_SCF_at_x_..._A_and_y_..._A)
-+[LDOS_SCF_half_cell]
-+class   = 'GenericMatcher'
-+pattern = '^ +-12\.3\d\d '
-+regex   = true
-+column  = 2
-+
- # DFT + perturbative SOC bandgap of solid
- [E_SCF_SOC_gap]
- class   = 'GenericMatcher'
